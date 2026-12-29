@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 398" width="920" height="398" role="img" aria-label="Database Entity-Relationship Diagram">
   <defs>
     <style>
-      .tbl { fill: #ffffff; stroke: #000000; stroke-width: 1.4; }
-      .tbl-dash { fill: #ffffff; stroke: #000000; stroke-width: 1.25; stroke-dasharray: 5 3; }
-      .hdr { fill: #000000; }
-      .rel { fill: none; stroke: #000000; stroke-width: 1.3; }
-      .tname { font: 700 12px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #ffffff; }
-      .col { font: 400 10.5px ui-monospace, Menlo, Consolas, monospace; fill: #000000; }
-      .card { font: 700 9.5px ui-monospace, Menlo, Consolas, monospace; fill: #000000; }
+      .tbl { fill: #000000; stroke: #ffffff; stroke-width: 1.4; }
+      .tbl-dash { fill: #000000; stroke: #ffffff; stroke-width: 1.25; stroke-dasharray: 5 3; }
+      .hdr { fill: #ffffff; }
+      .rel { fill: none; stroke: #ffffff; stroke-width: 1.3; }
+      .tname { font: 700 12px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #000000; }
+      .col { font: 400 10.5px ui-monospace, Menlo, Consolas, monospace; fill: #ffffff; }
+      .card { font: 700 9.5px ui-monospace, Menlo, Consolas, monospace; fill: #ffffff; }
     </style>
   </defs>
 
-  <rect x="0" y="0" width="920" height="398" fill="#ffffff"/>
+  <rect x="0" y="0" width="920" height="398" fill="#000000"/>
 
   <!-- Relationships (drawn behind labels) -->
   <!-- Specializations 1:N Doctors -->

@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 154" width="900" height="154" role="img" aria-label="Appointment Lifecycle State Diagram">
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#000000"/>
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ffffff"/>
     </marker>
     <style>
-      .box { fill: #ffffff; stroke: #000000; stroke-width: 1.5; }
-      .edge { fill: none; stroke: #000000; stroke-width: 1.4; }
-      .title { font: 700 13px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #000000; }
-      .sub { font: 400 10.5px ui-monospace, Menlo, Consolas, monospace; fill: #000000; }
-      .label { font: 500 10.5px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #000000; }
+      .box { fill: #000000; stroke: #ffffff; stroke-width: 1.5; }
+      .edge { fill: none; stroke: #ffffff; stroke-width: 1.4; }
+      .title { font: 700 13px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #ffffff; }
+      .sub { font: 400 10.5px ui-monospace, Menlo, Consolas, monospace; fill: #ffffff; }
+      .label { font: 500 10.5px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #ffffff; }
     </style>
   </defs>
 
-  <rect x="0" y="0" width="900" height="154" fill="#ffffff"/>
+  <rect x="0" y="0" width="900" height="154" fill="#000000"/>
 
   <!-- Start dot -->
-  <circle cx="34" cy="77" r="7" fill="#000000"/>
+  <circle cx="34" cy="77" r="7" fill="#ffffff"/>
   <line class="edge" x1="41" y1="77" x2="112" y2="77" marker-end="url(#arr)"/>
   <text class="label" x="76" y="67" text-anchor="middle">book slot</text>
 

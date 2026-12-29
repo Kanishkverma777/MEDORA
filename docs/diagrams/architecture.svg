@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 156" width="920" height="156" role="img" aria-label="System Architecture Flow">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#000000"/>
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ffffff"/>
     </marker>
     <style>
-      .group { fill: #ffffff; stroke: #000000; stroke-width: 1.25; stroke-dasharray: 5 3; }
-      .box { fill: #ffffff; stroke: #000000; stroke-width: 1.4; }
-      .edge { fill: none; stroke: #000000; stroke-width: 1.4; }
-      .glabel { font: 700 10.5px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #000000; letter-spacing: 0.4px; }
-      .title { font: 700 12px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #000000; }
-      .sub { font: 400 10.5px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #000000; }
-      .elabel { font: 600 9.5px ui-monospace, Menlo, Consolas, monospace; fill: #000000; }
+      .group { fill: #000000; stroke: #ffffff; stroke-width: 1.25; stroke-dasharray: 5 3; }
+      .box { fill: #000000; stroke: #ffffff; stroke-width: 1.4; }
+      .edge { fill: none; stroke: #ffffff; stroke-width: 1.4; }
+      .glabel { font: 700 10.5px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #ffffff; letter-spacing: 0.4px; }
+      .title { font: 700 12px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #ffffff; }
+      .sub { font: 400 10.5px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #ffffff; }
+      .elabel { font: 600 9.5px ui-monospace, Menlo, Consolas, monospace; fill: #ffffff; }
     </style>
   </defs>
 
-  <rect x="0" y="0" width="920" height="156" fill="#ffffff"/>
+  <rect x="0" y="0" width="920" height="156" fill="#000000"/>
 
   <!-- Client -->
   <rect class="group" x="16" y="16" width="164" height="124" rx="6"/>
@@ -60,7 +60,7 @@
 
   <!-- Arrow Backend <-> DB -->
   <line class="edge" x1="704" y1="86" x2="772" y2="86" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-  <text class="elabel" x="738" y="76" text-anchor="middle" stroke="#ffffff" stroke-width="4" paint-order="stroke">SQL</text>
+  <text class="elabel" x="738" y="76" text-anchor="middle" stroke="#000000" stroke-width="4" paint-order="stroke">SQL</text>
 
   <!-- Database -->
   <rect class="group" x="760" y="16" width="144" height="124" rx="6"/>

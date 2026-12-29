@@ -1,22 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 468" width="900" height="468" role="img" aria-label="Appointment Booking and Concurrency Sequence Flow">
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#000000"/>
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ffffff"/>
     </marker>
     <style>
-      .box { fill: #ffffff; stroke: #000000; stroke-width: 1.4; }
-      .frame { fill: none; stroke: #000000; stroke-width: 1.25; }
-      .life { stroke: #000000; stroke-width: 1; stroke-dasharray: 4 4; }
-      .solid { fill: none; stroke: #000000; stroke-width: 1.3; }
-      .dash { fill: none; stroke: #000000; stroke-width: 1.25; stroke-dasharray: 4 3; }
-      .title { font: 700 12px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #000000; }
-      .msg { font: 500 10.5px ui-monospace, Menlo, Consolas, monospace; fill: #000000; stroke: #ffffff; stroke-width: 4; paint-order: stroke; }
-      .cond { font: 700 10px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #000000; stroke: #ffffff; stroke-width: 4; paint-order: stroke; }
-      .note { font: 400 10px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #000000; stroke: #ffffff; stroke-width: 4; paint-order: stroke; }
+      .box { fill: #000000; stroke: #ffffff; stroke-width: 1.4; }
+      .frame { fill: none; stroke: #ffffff; stroke-width: 1.25; }
+      .life { stroke: #ffffff; stroke-width: 1; stroke-dasharray: 4 4; }
+      .solid { fill: none; stroke: #ffffff; stroke-width: 1.3; }
+      .dash { fill: none; stroke: #ffffff; stroke-width: 1.25; stroke-dasharray: 4 3; }
+      .title { font: 700 12px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #ffffff; }
+      .msg { font: 500 10.5px ui-monospace, Menlo, Consolas, monospace; fill: #ffffff; stroke: #000000; stroke-width: 4; paint-order: stroke; }
+      .cond { font: 700 10px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #ffffff; stroke: #000000; stroke-width: 4; paint-order: stroke; }
+      .note { font: 400 10px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #ffffff; stroke: #000000; stroke-width: 4; paint-order: stroke; }
     </style>
   </defs>
 
-  <rect x="0" y="0" width="900" height="468" fill="#ffffff"/>
+  <rect x="0" y="0" width="900" height="468" fill="#000000"/>
 
   <!-- Lifelines -->
   <line class="life" x1="95" y1="52" x2="95" y2="438"/>
