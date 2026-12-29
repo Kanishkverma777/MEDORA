@@ -1,3 +1,5 @@
+@import '@fontsource/dm-sans/latin-300.css';
+
 .connection {
   display: block;
   margin-top: 14px;
@@ -38,17 +40,22 @@ header.landing {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 58% top;
   z-index: -2;
+}
+.hero-photo {
+  /* Keep both faces between the title and the right-hand appointment details. */
+  width: 190%;
+  left: -47%;
+  object-fit: cover;
+  object-position: 55% 42%;
 }
 .hero:after {
   content: '';
   z-index: -1;
   background:
-    linear-gradient(180deg, #081917a8, #08191775 70px, transparent 170px),
-    linear-gradient(90deg, #0a24296b 0%, #08212247 37%, transparent 62%),
-    linear-gradient(0deg, #181e1c9e, transparent 29%);
+    linear-gradient(180deg, #091e25cc, #091e2585 80px, transparent 24%),
+    linear-gradient(90deg, #0f282bc4, #112c31ae 38%, transparent 58%, transparent 76%, #0d282fa3 89%, #0d282fd1),
+    linear-gradient(0deg, #11252caf, transparent 31%);
 }
 .hero-inner {
   display: flex;
@@ -75,24 +82,17 @@ header.landing {
 }
 .hero h1 {
   text-transform: uppercase;
+  font-family: 'DM Sans', 'Rethink Sans Variable', sans-serif;
   font-size: clamp(3.85rem, min(6.32vw, 11.2vh), 7.1rem);
   line-height: 0.933;
   letter-spacing: -0.06em;
-  font-weight: 500;
+  font-weight: 300;
 }
 .care-photo {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-.hero h1 .care-photo {
-  display: inline-block;
-  vertical-align: baseline;
-  width: 0.99em;
-  height: 0.71em;
-  border-radius: 0.08em;
-  margin-left: 0.06em;
 }
 .home-actions {
   gap: 10px;
@@ -126,7 +126,7 @@ header.landing {
   top: 25%;
   margin: 0;
   text-align: right;
-  color: #29221f;
+  color: white;
 }
 .hero-details div {
   display: flex;
@@ -357,9 +357,6 @@ header.landing {
   .hero-details {
     display: none;
   }
-  .hero-photo {
-    object-position: 60% top;
-  }
   .care-card {
     flex-basis: calc((100% - 30px) / 3.25);
   }
@@ -390,9 +387,6 @@ header.landing {
   }
 }
 @media (max-width: 850px) {
-  .hero-photo {
-    object-position: 62% top;
-  }
   .hero-inner {
     min-height: max(650px, 77svh);
   }
@@ -411,8 +405,11 @@ header.landing {
 }
 @media (max-width: 700px) {
   .hero-photo {
-    height: 80%;
-    object-position: 73% top;
+    top: -22%;
+    left: 0;
+    width: 100%;
+    height: 98%;
+    object-position: 63% center;
     mask-image: linear-gradient(black 75%, transparent);
   }
   .hero {
@@ -420,8 +417,8 @@ header.landing {
   }
   .hero:after {
     background:
-      linear-gradient(180deg, #081917a8, #08191773 55px, transparent 120px),
-      linear-gradient(0deg, #223b3a 0%, #243c3bd9 24%, #2a41407a 44%, transparent 66%);
+      linear-gradient(180deg, #081917d9, transparent 19%),
+      linear-gradient(0deg, #172e32, #243c3beb 39%, transparent 64%);
   }
   .hero-inner {
     min-height: max(715px, 100svh);

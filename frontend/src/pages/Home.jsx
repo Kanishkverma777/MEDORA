@@ -3,9 +3,9 @@ import { Link, useNavigate } from 'react-router-dom'
 import { ArrowDown, ArrowUpRight, CalendarDays, ChevronLeft, ChevronRight, Search } from 'lucide-react'
 import { SpecialtyArt, SpecialtySelect, DateField, Dialog } from '../components/Common'
 import { specialties, directoryPath, nowIST } from '../utils/clinic'
-import clinic from '../assets/clinic.jpg'
-import clinicMobile from '../assets/clinic-mobile.webp'
-import careThumb from '../assets/care-thumb.webp'
+// Photo by Cedric Fauntleroy on Pexels (https://www.pexels.com/photo/4266934/).
+import consultation from '../assets/consultation.webp'
+import consultationSmall from '../assets/consultation-small.webp'
 
 const features = [
   [
@@ -131,12 +131,12 @@ export default function Home() {
     <>
       <section className="hero" data-enter="" aria-labelledby="hero-heading">
         <picture>
-          <source media="(max-width: 700px)" srcSet={clinicMobile} />
+          <source media="(max-width: 700px)" srcSet={consultationSmall} />
           <img
             className="hero-photo"
-            src={clinic}
-            width="1672"
-            height="941"
+            src={consultation}
+            width="3840"
+            height="2560"
             alt=""
             fetchPriority="high"
           />
@@ -147,7 +147,7 @@ export default function Home() {
             <h1 id="hero-heading">
               Healthcare
               <br />
-              <img className="care-photo" src={careThumb} width="170" height="170" alt="" /> designed
+              designed
               <br />
               around you
             </h1>
