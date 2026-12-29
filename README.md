@@ -1,4 +1,4 @@
-# Rudrakavach
+# Vaidya
 
 Monolithic doctor appointment booking app built with React 19, Vite 7, Express 5, Sequelize 6, and MySQL 8. Patients register, filter doctors by specialization, book or cancel 30-minute appointments (`Asia/Kolkata`), and view history. Doctors log in, manage weekly working hours (including split shifts), and mark started visits as completed.
 

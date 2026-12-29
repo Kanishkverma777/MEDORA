@@ -5,7 +5,12 @@ import '@fontsource-variable/rethink-sans'
 import App from './App'
 import './styles/index.css'
 import './styles/responsive.css'
+import './styles/home.css'
 
 createRoot(document.getElementById('root')).render(
-  <StrictMode><BrowserRouter><App /></BrowserRouter></StrictMode>
+  <StrictMode>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </StrictMode>,
 )

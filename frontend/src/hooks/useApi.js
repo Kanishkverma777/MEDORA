@@ -9,15 +9,17 @@ export default function useApi(path) {
     if (!path) return
     const controller = new AbortController()
     const { signal } = controller
-    request(path, { signal }).then(data => {
-      if (!signal.aborted) setResult({ key, data })
-    }).catch(error => {
-      if (!signal.aborted) setResult({ key, error })
-    })
+    request(path, { signal })
+      .then((data) => {
+        if (!signal.aborted) setResult({ key, data })
+      })
+      .catch((error) => {
+        if (!signal.aborted) setResult({ key, error })
+      })
     return () => controller.abort()
   }, [path, key])
   return {
     ...(key === result.key ? result : { loading: Boolean(path) }),
-    reload: () => setRevision(r => r + 1)
+    reload: () => setRevision((r) => r + 1),
   }
 }
