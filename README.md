@@ -81,39 +81,3 @@ npm --prefix frontend run dev
 # Production frontend build check
 npm --prefix frontend run build
 ```
-
-## Test Logins (Fictional Data Only)
-
-Created on an empty DB by `db:seed` (share passwords privately, never commit them):
-
-| Role | Primary Login | Other Seeded Accounts | Password Variable |
-| --- | --- | --- | --- |
-| Patient | `patient@example.test` | `patient2@example.test` – `patient10@example.test` | `DEMO_PATIENT_PASSWORD` |
-| Doctor | `doctor@example.test` | `doctor2@example.test` – `doctor10@example.test` | `DEMO_DOCTOR_PASSWORD` |
-
-## Automated Tests
-
-```sh
-npm --prefix backend run db:create -- --env test
-npm --prefix backend test
-node --test backend/tests/slots.test.js   # unit tests only (no MySQL required)
-```
-
-Five suites (`backend/tests/`): `appointment.test.js` (concurrent `Promise.all` double booking -> one `201`/one `409`, stale-read unique-index fallback, rollbacks, IST cutoff, booking vs. schedule race), `schema.test.js` (concurrent DB inserts, triggers, overlap locks), `auth.test.js` (hashing, RBAC, role injection, expiry, rate limit), `doctor.test.js` (directory filter, schedule replacement, coverage conflicts), and `slots.test.js` (date validation, IST midnight rollover, 30-min offsets).
-
-## Deployment
-
-Currently configured for local use (no live link deployed yet). For free-tier deployment: run MySQL 8 with `TRIGGER` privileges and migrations, host the Express API with `NODE_ENV=production` and secret env vars, and serve `frontend/dist` with SPA fallback and an `/api` proxy to Express.
-
-## Where AI Was Used
-
-> Confirm or adjust these bullets before final submission so they match your exact workflow.
-
-- Codebase review of `frontend/` and `backend/` against assignment requirements, edge cases, and security checks.
-- Drafting this README and generating the black-and-white SVG architecture, booking, lifecycle, and ER diagrams.
-- Verification caught stale "one-hour" and "React screens still planned" documentation (corrected here to 30-minute slots) and frontend edge cases noted below. Every route, constraint, and test claim was checked against source files; `slots.test.js`, the Vite build, and Git secret scans were run to verify.
-
-## What I Would Improve
-
-- **Backend:** Global JSON error handler in `backend/src/index.js` (malformed JSON currently returns HTML), pagination on listings, blocking one patient from overlapping bookings across two doctors, explicit `hourCycle: 'h23'` in `getClinicDateTime()`, serving `frontend/dist` from Express or adding a `Dockerfile`, `HttpOnly` cookie sessions instead of `sessionStorage`, and updating stale copy in `backend/README.md`.
-- **Frontend:** Fix `Availability.jsx` shift addition near `23:30`/`24:00`, `24:00` display label, unstable index keys, missing Cancel button in clear-week dialog, and in-app unsaved-change warning; sync `Booking.jsx` week strip on browser navigation; cache/dedupe `Doctors.jsx` `/slots` calls during name search; add Error Boundary, avoid locking out `/` on non-401 profile errors, improve dialog error recovery and `api.js` error formatting, add `AbortSignal.any()` fallback, improve placeholder/switch contrast and mobile-menu outside-click handling, and add ESLint + Vitest tests.
