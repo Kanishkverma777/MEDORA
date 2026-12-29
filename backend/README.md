@@ -49,6 +49,10 @@ SALT_ROUNDS=12
 ALLOW_DEMO_SEED=false
 ```
 
+For the Railway MySQL connection, add one more backend variable named `DB_SSL_CA` before deploying. In a shell on the **MySQL** service, run `cat /var/lib/mysql/ca.pem` for the standard MySQL volume. Copy the entire public certificate, including the BEGIN CERTIFICATE and END CERTIFICATE lines, into the variable as a multiline value. Keep all private key files on the database server. If the file is missing, check the active MySQL data directory and `ssl_ca` setting before proceeding.
+
+The API and Sequelize CLI use this instance's CA to validate TLS connections. If the database is replaced, obtain the new instance's CA. Local socket connections need no certificate. Check that the migration account can create triggers under the server's binary logging policy.
+
 For a dedicated empty assignment demo, set `ALLOW_DEMO_SEED=true` and add distinct private `DEMO_PATIENT_PASSWORD` and `DEMO_DOCTOR_PASSWORD` values (at least 8 characters, at most 72 UTF-8 bytes each). Use `npm run db:setup-demo` as the first pre-deploy command to migrate and seed before accepting signups. After success, switch back to `npm run db:migrate`, set `ALLOW_DEMO_SEED=false` and remove the two demo password variables. These changes leave the accounts and their stored hashes intact. Production seed undo is disabled.
 
 Check the migration logs. A successful `GET /api/v1/health` confirms that Express is running. To verify database access on the demo, sign in with a seeded patient and request `GET /api/v1/doctors` with the returned token.

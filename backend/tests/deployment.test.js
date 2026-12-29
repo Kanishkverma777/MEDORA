@@ -7,6 +7,17 @@ const { seedRows, undoSeed } = require('../src/utils/helpers/demoSeed.helper');
 // Node runs this test file in its own process.
 process.env.NODE_ENV = 'production';
 
+test('MySQL TLS uses the supplied CA and requires a trusted server certificate', () => {
+    process.env.DB_SOCKET = '';
+    process.env.DB_SSL_CA = 'first line\\nsecond line';
+    const { production } = require('../src/config/config');
+    assert.deepEqual(production.dialectOptions.ssl, {
+        ca: 'first line\nsecond line',
+        rejectUnauthorized: true
+    });
+    assert.equal(production.dialectOptions.allowPublicKeyRetrieval, undefined);
+});
+
 test('production demo seeding needs explicit permission and two distinct passwords', async () => {
     const seed = () => seedRows({}, 'Users');
     delete process.env.ALLOW_DEMO_SEED;
