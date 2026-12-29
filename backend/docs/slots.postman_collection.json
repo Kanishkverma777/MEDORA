@@ -1,0 +1,233 @@
+{
+  "info": {
+    "name": "Rudrakavach – Demo doctor slot checks",
+    "description": "Set patientPassword locally and run the collection in order. Use a seeded doctor with the default working hours and no bookings on the selected Monday. These requests do not change schedules or appointments.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "patientEmail",
+      "value": "patient@example.test",
+      "type": "string"
+    },
+    {
+      "key": "patientPassword",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "doctorId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "monday",
+      "value": "2027-01-04",
+      "type": "string"
+    },
+    {
+      "key": "sunday",
+      "value": "2027-01-03",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Sign in as a patient",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/users/signin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{patientEmail}}\",\n  \"password\": \"{{patientPassword}}\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const json = pm.response.json();",
+              "pm.test(\"Response success flag\", function () { pm.expect(json.success).to.eql(true); });",
+              "if (json.success) pm.variables.set(\"patientToken\", json.data);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Monday – 16 slots and a lunch break",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/doctors/{{doctorId}}/slots?date={{monday}}",
+        "header": [
+          {
+            "key": "x-access-token",
+            "value": "{{patientToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const json = pm.response.json();",
+              "pm.test(\"Response success flag\", function () { pm.expect(json.success).to.eql(true); });",
+              "pm.test(\"Monday has two complete shifts\", function () {",
+              "  const time = m => String(Math.floor(m / 60)).padStart(2, \"0\") + \":\" + String(m % 60).padStart(2, \"0\") + \":00\";",
+              "  const expected = [];",
+              "  for (const start of [540, 840]) {",
+              "    for (let t = start; t < start + 240; t += 30) expected.push({ startTime: time(t), endTime: time(t + 30) });",
+              "  }",
+              "  pm.expect(json.data).to.eql(expected);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sunday – day off",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/doctors/{{doctorId}}/slots?date={{sunday}}",
+        "header": [
+          {
+            "key": "x-access-token",
+            "value": "{{patientToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const json = pm.response.json();",
+              "pm.test(\"Response success flag\", function () { pm.expect(json.success).to.eql(true); });",
+              "pm.test(\"No available slots\", function () { pm.expect(json.data).to.eql([]); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Past Monday",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/doctors/{{doctorId}}/slots?date=2000-01-03",
+        "header": [
+          {
+            "key": "x-access-token",
+            "value": "{{patientToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "const json = pm.response.json();",
+              "pm.test(\"Response success flag\", function () { pm.expect(json.success).to.eql(true); });",
+              "pm.test(\"No available slots\", function () { pm.expect(json.data).to.eql([]); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Impossible date",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/doctors/{{doctorId}}/slots?date=2027-02-30",
+        "header": [
+          {
+            "key": "x-access-token",
+            "value": "{{patientToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+              "const json = pm.response.json();",
+              "pm.test(\"Response success flag\", function () { pm.expect(json.success).to.eql(false); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Missing date",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/doctors/{{doctorId}}/slots",
+        "header": [
+          {
+            "key": "x-access-token",
+            "value": "{{patientToken}}"
+          }
+        ]
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+              "const json = pm.response.json();",
+              "pm.test(\"Response success flag\", function () { pm.expect(json.success).to.eql(false); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Missing patient token",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/doctors/{{doctorId}}/slots?date={{monday}}",
+        "header": []
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", function () { pm.response.to.have.status(401); });",
+              "const json = pm.response.json();",
+              "pm.test(\"Response success flag\", function () { pm.expect(json.success).to.eql(false); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

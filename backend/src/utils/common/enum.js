@@ -1,0 +1,8 @@
+const USER_ROLES = Object.freeze({ PATIENT: 'PATIENT', DOCTOR: 'DOCTOR' });
+const APPOINTMENT_STATUS = Object.freeze({
+    BOOKED: 'BOOKED',
+    CANCELLED: 'CANCELLED',
+    COMPLETED: 'COMPLETED'
+});
+
+module.exports = { USER_ROLES, APPOINTMENT_STATUS };
