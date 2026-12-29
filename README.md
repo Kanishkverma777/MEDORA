@@ -1,8 +1,6 @@
-# Vaidya
+# VAIDYA
 
 Monolithic doctor appointment booking app built with React 19, Vite 7, Express 5, Sequelize 6, and MySQL 8. Patients register, filter doctors by specialization, book or cancel 30-minute appointments (`Asia/Kolkata`), and view history. Doctors log in, manage weekly working hours (including split shifts), and mark started visits as completed.
-
-See [Railway deployment](backend/README.md#railway-deployment) for backend settings, migrations and optional demo data.
 
 ## Core Rules (Backend & DB Enforced)
 
@@ -37,48 +35,152 @@ Both booking and schedule replacement lock the same `Doctors` row (`FOR UPDATE`)
 
 ## API Reference
 
-Base URL: `http://localhost:3000/api/v1` · Auth header: `x-access-token: <JWT>` (or `Authorization: Bearer <JWT>`).
-Rate limits: `120` req/IP per 2 min globally; `20` req/IP per 2 min for `signup`/`signin`.
+All paths below are relative to `http://localhost:3000/api/v1`. Send request bodies as JSON with `Content-Type: application/json`. Dates and times use the clinic's time zone (`Asia/Kolkata`).
 
-| Method | Path | Access | Notes / Status |
+**Authentication** — Sign in and copy the JWT from the response's `data` field. Send it as `Authorization: Bearer <JWT>` or `x-access-token: <JWT>` on protected requests. **Both** means either a signed-in patient or a signed-in doctor.
+
+**Rate limits** — Each IP can make 120 requests every 2 minutes. Sign-up and sign-in share an additional limit of 20 requests per IP in that window.
+
+| Method | Path | Access | What it does |
 | --- | --- | --- | --- |
-| `GET` | `/health` | Public | API process status (`200`) |
-| `GET` | `/info` | Auth | Welcome message (`200`) |
-| `POST` | `/users/signup` | Public | `{ name, email, password }` -> patient profile (`201`, dup `409`) |
-| `POST` | `/users/signin` | Public | `{ email, password }` -> JWT string (`200`, bad `401`) |
-| `GET` | `/users/user` | Auth | Current user profile, no `passwordHash` (`200`) |
-| `GET` | `/doctors` | Patient | Active doctors; optional `?specialization=...` (`200`) |
-| `GET` | `/doctors/:id` | Patient | Single active doctor (`200`, missing/inactive `404`) |
-| `GET` | `/doctors/:id/slots` | Patient | Required `?date=YYYY-MM-DD`; free 30-min slots (`200`) |
-| `POST` | `/appointments` | Patient | `{ doctorId, appointmentDate, startTime }` (`201`, conflict `409`) |
-| `GET` | `/appointments` | Both | Own visits; optional `?type=upcoming\|past&date=YYYY-MM-DD` (`200`) |
-| `PATCH` | `/appointments/:id/cancel` | Patient | Empty body; before start time only (`200`, `404`, `409`) |
-| `PATCH` | `/appointments/:id/complete` | Doctor | Empty body; at/after start time only (`200`, `404`, `409`) |
-| `GET` | `/availability/user` | Doctor | Own sorted weekly shifts (`200`) |
-| `PUT` | `/availability/user` | Doctor | `{ availability: [{ dayOfWeek: 0..6, startTime, endTime }] }` (`200`, `409`) |
+| `GET` | `/health` | Public | Confirms the API is running (`200`). It does not check MySQL connectivity. |
+| `GET` | `/info` | Both | Returns a welcome message (`200`). Use it to check your token. |
+| `POST` | `/users/signup` | Public | Creates a patient account from `name`, `email` and `password` (`201`). An existing email returns `409`. |
+| `POST` | `/users/signin` | Public | Exchanges an email and password for a JWT (`200`). Invalid credentials return `401`. |
+| `GET` | `/users/user` | Both | Returns your profile and role without the password hash (`200`). |
+| `GET` | `/doctors` | Patient | Lists active doctors (`200`). Filter by specialty with `?specialization=Cardiology`. |
+| `GET` | `/doctors/:id` | Patient | Returns one doctor's profile (`200`) or `404` if the doctor is missing or inactive. |
+| `GET` | `/doctors/:id/slots` | Patient | Requires `?date=YYYY-MM-DD`. Returns available 30-minute slots (`200`), or an empty list if none are free. |
+| `POST` | `/appointments` | Patient | Books a slot for the signed-in patient (`201`). The server calculates the end time. |
+| `GET` | `/appointments` | Both | Lists your appointments (`200`). Filter by `type=upcoming` or `type=past`, by `date=YYYY-MM-DD`, or by both. |
+| `PATCH` | `/appointments/:id/cancel` | Patient | Cancels your booking before it starts and releases the slot (`200`). Send an empty body. |
+| `PATCH` | `/appointments/:id/complete` | Doctor | Marks your visit complete at or after its start time (`200`). Send an empty body. |
+| `GET` | `/availability/user` | Doctor | Returns your weekly shifts sorted by day and start time (`200`). |
+| `PUT` | `/availability/user` | Doctor | Replaces your full weekly schedule (`200`). Send an `availability` array of shifts with `dayOfWeek` (0 = Sunday), `startTime` and `endTime`. Overlaps or conflicts with upcoming bookings return `409`. |
+
+For both appointment updates, `404` means the appointment is missing or belongs to another user. A `409` means the appointment's status or start time prevents the change.
+
+### Example patient booking
+
+1. Sign in with `POST /users/signin` using a registered patient's credentials. Include the returned token in the next two requests.
+
+   ```json
+   { "email": "patient@example.test", "password": "<your-password>" }
+   ```
+
+2. Check availability with `GET /doctors/1/slots?date=2027-01-04`. Substitute an active doctor's ID and a future date.
+3. Send `POST /appointments` with the same doctor and date and a start time from the available slots.
+
+   ```json
+   { "doctorId": 1, "appointmentDate": "2027-01-04", "startTime": "09:00" }
+   ```
+
+If another patient books that slot first, the API returns `409 Conflict`. Fetch the slots again and choose another time.
 
 ## How to Run Locally
 
-Prerequisites: **Node.js 22.12+** and **MySQL 8.0.16+** (with `CHECK` and `TRIGGER` privileges).
+Install Git, **Node.js 22.12+** with npm, and **MySQL 8.0.16+**. Start MySQL and use an account that can create the local database, tables, and triggers.
+
+### 1. Clone the repository
 
 ```sh
-npm ci --prefix backend
-npm ci --prefix frontend
-cp -n backend/.env.example backend/.env
+git clone https://github.com/Kanishkverma777/VAIDYA.git
+cd VAIDYA
 ```
 
-Set `DB_*`, `JWT_SECRET` (`openssl rand -hex 32`), `DEMO_PATIENT_PASSWORD`, and `DEMO_DOCTOR_PASSWORD` (two distinct passwords, 8 chars min / 72 bytes max) in `backend/.env`. Never commit `.env` or `config.json`.
+### 2. Start the frontend in Terminal 1
 
 ```sh
-# Terminal 1: database + API (port 3000)
-npm --prefix backend run db:create
-npm --prefix backend run db:migrate
-npm --prefix backend run db:seed
-npm --prefix backend run dev
-
-# Terminal 2: React frontend (Vite proxies /api to backend; override with VITE_API_TARGET)
-npm --prefix frontend run dev
-
-# Production frontend build check
-npm --prefix frontend run build
+cd frontend
+npm i
+npm run dev
 ```
+
+Leave Vite running. It forwards `/api` requests to `http://127.0.0.1:3000` by default.
+
+### 3. Install Sequelize and the backend dependencies in Terminal 2
+
+Open a second terminal in the cloned `VAIDYA` folder. The backend dependencies include Sequelize, the Sequelize CLI, and the MySQL driver (`mysql2`).
+
+```sh
+cd backend
+npm i
+```
+
+The project already includes `.sequelizerc` and the migration files. You can skip `sequelize init` and use the local CLI through the npm scripts below.
+
+### 4. Configure MySQL in `backend/src/config/config.json`
+
+Create `src/config/config.json` inside `backend`. Replace the username and password with your local MySQL credentials. The API and Sequelize CLI both use the `development` settings when running locally.
+
+```json
+{
+  "development": {
+    "username": "your_mysql_user",
+    "password": "your_mysql_password",
+    "database": "APPOINTMENT",
+    "host": "127.0.0.1",
+    "dialect": "mysql"
+  }
+}
+```
+
+MySQL defaults to port `3306`. If yours uses a different port, add a numeric `port` field under `development`.
+
+### 5. Create `backend/.env`
+
+Generate a JWT secret in Terminal 2.
+
+```sh
+openssl rand -hex 32
+```
+
+Create `.env` in the `backend` folder. Paste the generated value into `JWT_SECRET`.
+
+```dotenv
+PORT=3000
+JWT_SECRET=<paste_the_generated_hex_string_here>
+EXPIRES_IN=1h
+SALT_ROUNDS=12
+```
+
+### 6. Run the Sequelize migrations and start the API
+
+Stay in `backend` in Terminal 2. Skip the first command if the database already exists.
+
+```sh
+npm run db:create
+npm run db:migrate
+```
+
+**Optional demo data** — Follow the [demo password instructions](backend/README.md#authentication) before running the seed command once on a fresh database.
+
+```sh
+npm run db:seed
+```
+
+Start the backend and leave both terminals running.
+
+```sh
+npm run dev
+```
+
+## AI Usage & Assistance
+
+I used ChatGPT and OpenAI Codex throughout the development of Vaidya to support implementation, debugging, and code review.
+
+- **Backend development** — Assisted with REST API implementation, request validation, authentication, and error handling.
+- **Database design** — Helped review Sequelize models, migrations, database constraints, and concurrent booking scenarios.
+- **Frontend development** — Assisted with responsive UI design, reusable React components, and API integration.
+- **Testing and debugging** — Helped identify edge cases, resolve booking conflicts, and troubleshoot application errors.
+- **Deployment** — Assisted with environment configuration, MySQL TLS connectivity, and deployment troubleshooting.
+- **Documentation** — Helped organize technical documentation, API references, and local setup instructions.
+
+I manually verified API responses using Postman, inspected database records, and tested the application's core workflows. I reviewed AI-generated suggestions and adapted them to the project's requirements.
+
+## Future Improvements
+
+- **Load Balancing** — Distribute incoming requests across multiple backend instances to improve availability and handle increased traffic.
+- **Microservices Architecture** — Gradually separate authentication, appointment management, and notifications into independently deployable services as demand grows.
+- **Notification Service** — Send appointment confirmations, cancellation notices, and reminders by email and SMS in the background.
+- **Admin Panel** — Give authorized administrators a dashboard to monitor appointment volumes, cancellation rates, doctor availability, and API health.
