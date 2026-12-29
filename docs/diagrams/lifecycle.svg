@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 154" width="900" height="154" role="img" aria-label="Appointment Lifecycle State Diagram">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#000000"/>
+    </marker>
+    <style>
+      .box { fill: #ffffff; stroke: #000000; stroke-width: 1.5; }
+      .edge { fill: none; stroke: #000000; stroke-width: 1.4; }
+      .title { font: 700 13px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #000000; }
+      .sub { font: 400 10.5px ui-monospace, Menlo, Consolas, monospace; fill: #000000; }
+      .label { font: 500 10.5px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #000000; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="154" fill="#ffffff"/>
+
+  <!-- Start dot -->
+  <circle cx="34" cy="77" r="7" fill="#000000"/>
+  <line class="edge" x1="41" y1="77" x2="112" y2="77" marker-end="url(#arr)"/>
+  <text class="label" x="76" y="67" text-anchor="middle">book slot</text>
+
+  <!-- BOOKED -->
+  <rect class="box" x="114" y="45" width="166" height="64" rx="6"/>
+  <text class="title" x="197" y="72" text-anchor="middle">BOOKED</text>
+  <text class="sub" x="197" y="92" text-anchor="middle">activeSlot = 1</text>
+
+  <!-- Upper transition -> CANCELLED -->
+  <path class="edge" d="M 280 62 L 320 62 L 320 42 L 546 42" marker-end="url(#arr)"/>
+  <text class="label" x="433" y="34" text-anchor="middle">patient cancels before startTime</text>
+  <rect class="box" x="548" y="14" width="328" height="56" rx="6"/>
+  <text class="title" x="712" y="38" text-anchor="middle">CANCELLED</text>
+  <text class="sub" x="712" y="56" text-anchor="middle">activeSlot = NULL · history kept · slot freed</text>
+
+  <!-- Lower transition -> COMPLETED -->
+  <path class="edge" d="M 280 92 L 320 92 L 320 112 L 546 112" marker-end="url(#arr)"/>
+  <text class="label" x="433" y="104" text-anchor="middle">doctor completes at or after startTime</text>
+  <rect class="box" x="548" y="84" width="328" height="56" rx="6"/>
+  <text class="title" x="712" y="108" text-anchor="middle">COMPLETED</text>
+  <text class="sub" x="712" y="126" text-anchor="middle">activeSlot = 1 · history kept · slot locked</text>
+</svg>

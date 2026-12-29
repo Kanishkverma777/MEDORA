@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 468" width="900" height="468" role="img" aria-label="Appointment Booking and Concurrency Sequence Flow">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#000000"/>
+    </marker>
+    <style>
+      .box { fill: #ffffff; stroke: #000000; stroke-width: 1.4; }
+      .frame { fill: none; stroke: #000000; stroke-width: 1.25; }
+      .life { stroke: #000000; stroke-width: 1; stroke-dasharray: 4 4; }
+      .solid { fill: none; stroke: #000000; stroke-width: 1.3; }
+      .dash { fill: none; stroke: #000000; stroke-width: 1.25; stroke-dasharray: 4 3; }
+      .title { font: 700 12px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #000000; }
+      .msg { font: 500 10.5px ui-monospace, Menlo, Consolas, monospace; fill: #000000; stroke: #ffffff; stroke-width: 4; paint-order: stroke; }
+      .cond { font: 700 10px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #000000; stroke: #ffffff; stroke-width: 4; paint-order: stroke; }
+      .note { font: 400 10px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; fill: #000000; stroke: #ffffff; stroke-width: 4; paint-order: stroke; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="468" fill="#ffffff"/>
+
+  <!-- Lifelines -->
+  <line class="life" x1="95" y1="52" x2="95" y2="438"/>
+  <line class="life" x1="305" y1="52" x2="305" y2="438"/>
+  <line class="life" x1="540" y1="52" x2="540" y2="438"/>
+  <line class="life" x1="790" y1="52" x2="790" y2="438"/>
+
+  <!-- Actors -->
+  <rect class="box" x="20" y="18" width="150" height="34" rx="4"/>
+  <text class="title" x="95" y="39" text-anchor="middle">Patient Browser</text>
+
+  <rect class="box" x="230" y="18" width="150" height="34" rx="4"/>
+  <text class="title" x="305" y="39" text-anchor="middle">Express API</text>
+
+  <rect class="box" x="456" y="18" width="168" height="34" rx="4"/>
+  <text class="title" x="540" y="39" text-anchor="middle">AppointmentService</text>
+
+  <rect class="box" x="720" y="18" width="140" height="34" rx="4"/>
+  <text class="title" x="790" y="39" text-anchor="middle">MySQL 8</text>
+
+  <!-- Sequence Steps -->
+  <line class="solid" x1="95" y1="82" x2="303" y2="82" marker-end="url(#arr)"/>
+  <text class="msg" x="199" y="74" text-anchor="middle">POST /api/v1/appointments</text>
+
+  <line class="solid" x1="305" y1="114" x2="538" y2="114" marker-end="url(#arr)"/>
+  <text class="msg" x="421" y="106" text-anchor="middle">auth + role + validate</text>
+
+  <line class="solid" x1="540" y1="146" x2="788" y2="146" marker-end="url(#arr)"/>
+  <text class="msg" x="664" y="138" text-anchor="middle">BEGIN (SERIALIZABLE)</text>
+
+  <line class="solid" x1="540" y1="178" x2="788" y2="178" marker-end="url(#arr)"/>
+  <text class="msg" x="664" y="170" text-anchor="middle">SELECT Doctors FOR UPDATE</text>
+
+  <line class="dash" x1="790" y1="210" x2="542" y2="210" marker-end="url(#arr)"/>
+  <text class="note" x="665" y="202" text-anchor="middle">Row lock acquired (shared with schedule PUT)</text>
+
+  <line class="solid" x1="540" y1="242" x2="788" y2="242" marker-end="url(#arr)"/>
+  <text class="msg" x="664" y="234" text-anchor="middle">Read shifts + active bookings</text>
+
+  <!-- ALT Frame -->
+  <rect class="frame" x="24" y="262" width="852" height="168" rx="4"/>
+  <rect class="box" x="24" y="262" width="46" height="20"/>
+  <text class="cond" x="47" y="276" text-anchor="middle" style="stroke:none">ALT</text>
+
+  <!-- Branch 1 -->
+  <text class="cond" x="80" y="278">[Past, inactive doctor, or outside 30-min shift grid]</text>
+  <line class="dash" x1="540" y1="302" x2="788" y2="302" marker-end="url(#arr)"/>
+  <text class="msg" x="664" y="295" text-anchor="middle">ROLLBACK</text>
+  <line class="dash" x1="540" y1="302" x2="97" y2="302" marker-end="url(#arr)"/>
+  <text class="msg" x="317" y="295" text-anchor="middle">400 / 404 JSON error</text>
+
+  <line class="life" x1="24" y1="318" x2="876" y2="318"/>
+
+  <!-- Branch 2 -->
+  <text class="cond" x="36" y="334">[Slot occupied or ER_DUP_ENTRY on unique_doctor_slot]</text>
+  <line class="dash" x1="540" y1="358" x2="788" y2="358" marker-end="url(#arr)"/>
+  <text class="msg" x="664" y="351" text-anchor="middle">ROLLBACK</text>
+  <line class="dash" x1="540" y1="358" x2="97" y2="358" marker-end="url(#arr)"/>
+  <text class="msg" x="317" y="351" text-anchor="middle">409 Conflict</text>
+
+  <line class="life" x1="24" y1="374" x2="876" y2="374"/>
+
+  <!-- Branch 3 -->
+  <text class="cond" x="36" y="390">[Free slot — trigger checks 30 min, unique index checks activeSlot]</text>
+  <line class="solid" x1="540" y1="414" x2="788" y2="414" marker-end="url(#arr)"/>
+  <text class="msg" x="664" y="407" text-anchor="middle">INSERT + COMMIT</text>
+  <line class="dash" x1="540" y1="414" x2="97" y2="414" marker-end="url(#arr)"/>
+  <text class="msg" x="317" y="407" text-anchor="middle">201 Created</text>
+
+  <!-- Footer Note -->
+  <text class="note" x="450" y="454" text-anchor="middle">Deadlocks (ER_LOCK_DEADLOCK) are retried up to 2 times automatically after rollback.</text>
+</svg>
