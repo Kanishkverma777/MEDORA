@@ -2,7 +2,7 @@
 
 Monolithic doctor appointment booking app built with React 19, Vite 7, Express 5, Sequelize 6, and MySQL 8. Patients register, filter doctors by specialization, book or cancel 30-minute appointments (`Asia/Kolkata`), and view history. Doctors log in, manage weekly working hours (including split shifts), and mark started visits as completed.
 
-> This README is the current source of truth (reflects the implemented React frontend and 30-minute slots; older notes in `backend/README.md` still mention one-hour slots).
+See [Railway deployment](backend/README.md#railway-deployment) for backend settings, migrations and optional demo data.
 
 ## Core Rules (Backend & DB Enforced)
 
@@ -42,7 +42,8 @@ Rate limits: `120` req/IP per 2 min globally; `20` req/IP per 2 min for `signup`
 
 | Method | Path | Access | Notes / Status |
 | --- | --- | --- | --- |
-| `GET` | `/info` | Auth | API health/welcome (`200`) |
+| `GET` | `/health` | Public | API process status (`200`) |
+| `GET` | `/info` | Auth | Welcome message (`200`) |
 | `POST` | `/users/signup` | Public | `{ name, email, password }` -> patient profile (`201`, dup `409`) |
 | `POST` | `/users/signin` | Public | `{ email, password }` -> JWT string (`200`, bad `401`) |
 | `GET` | `/users/user` | Auth | Current user profile, no `passwordHash` (`200`) |

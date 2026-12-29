@@ -8,6 +8,7 @@ const { AuthMiddleware } = require('../../middleware');
 
 const router = express.Router();
 
+router.get('/health', infoController.health);
 router.get('/info', AuthMiddleware.checkAuth, infoController.info);
 router.use('/users', UserRoute);
 router.use('/doctors', DoctorRoute);

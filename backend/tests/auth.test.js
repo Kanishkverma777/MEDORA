@@ -106,6 +106,17 @@ test('rejects missing, invalid and expired tokens', async () => {
     await request('user', 401, null, { 'x-access-token': expired });
 });
 
+test('health is public and returns only the API status', async () => {
+    const response = await fetch(url + '/api/v1/health');
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), {
+        success: true,
+        message: 'Vaidya API is running',
+        data: {},
+        error: {}
+    });
+});
+
 test('info requires authentication and existing subject tokens still work', async () => {
     const endpoint = url + '/api/v1/info';
     assert.equal((await fetch(endpoint)).status, 401);
